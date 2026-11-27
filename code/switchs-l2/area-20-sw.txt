@@ -1,0 +1,26 @@
+enable
+conf t
+vlan 30
+name LAN30
+vlan 40
+name LAN40
+vlan 666
+name LAN666
+interface Fa0/3
+switchport mode access
+switchport access vlan 40
+interface Fa0/2
+switchport mode access
+switchport access vlan 30
+interface range Fa0/4-24
+shut
+switchport mode access
+switchport access vlan 666
+end
+interface Fa0/1
+switchport mode trunk
+switchport trunk allow vlan 30, 40
+end
+interface range f0/2 - 3
+spanning-tree portfast
+spanning-tree bpduguard enable

@@ -1,0 +1,64 @@
+conf t
+ip routing
+vlan 50
+name LAN50
+vlan 60
+name LAN60
+vlan 666
+name LAN666
+interface vlan 50
+description Gateway LAN50
+ip address 10.0.50.1 255.255.255.0
+no shut
+interface vlan 60
+description Gateway LAN60
+ip address 10.0.60.1 255.255.255.0
+no shut
+interface range fa0/4-24
+shut
+switchport mode access
+switchport access vlan 666
+interface g0/2
+shut
+switchport mode access
+switchport access vlan 666
+interface fa0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 50, 60, 666
+interface fa0/2
+no switchport
+ip address 10.0.4.2 255.255.255.0
+no shut
+interface fa0/3
+no switchport
+ip address 10.0.1.2 255.255.255.0
+no shut
+interface g0/1
+no switchport
+ip address 10.0.3.2 255.255.255.0
+no shut
+!
+conf t
+router ospf 1
+router-id 3.3.3.3
+network 10.0.50.0 0.0.0.255 area 0
+network 10.0.60.0 0.0.0.255 area 0
+network 10.0.1.0 0.0.0.255 area 0
+network 10.0.3.0 0.0.0.255 area 0
+network 10.0.4.0 0.0.0.255 area 0
+passive-interface fa0/1
+!
+
+ip access-list extended SECU_ET_ICMP
+deny ip 10.0.50.0 0.0.0.255 10.0.60.0 0.0.0.255
+deny ip 10.0.60.0 0.0.0.255 10.0.50.0 0.0.0.255
+permit icmp any any echo
+permit icmp any any echo-reply
+permit icmp any any unreachable
+permit ip any any
+exit
+interface vlan 50
+ip access-group SECU_ET_ICMP in
+interface vlan 60
+ip access-group SECU_ET_ICMP in

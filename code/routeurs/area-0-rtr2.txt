@@ -1,0 +1,28 @@
+conf t
+interface gig0/0
+ip address 10.0.2.2 255.255.255.0
+no shut
+interface gig0/2
+ip address 10.0.4.1 255.255.255.0
+no shut
+interface se0/0/0
+ip address 100.0.0.30 255.255.255.0
+no shut
+!
+conf t
+router ospf 1
+router-id 1.1.1.200
+network 10.0.2.0 0.0.0.255 area 0
+network 10.0.4.0 0.0.0.255 area 0
+ip route 0.0.0.0 0.0.0.0 100.0.0.50
+default-information originate
+!
+access-list 1 permit 10.0.0.0 0.255.255.255
+interface G0/0
+ip nat inside
+interface Gi0/2
+ip nat inside
+interface se0/0/0
+ip nat outside
+ip nat inside source list 1 interface Se0/0/0 overload
+!

@@ -1,0 +1,41 @@
+conf t
+ip routing
+vlan 50
+name LAN50
+vlan 60
+name LAN60
+vlan 666
+name LAN666
+interface vlan 10
+description Gateway LAN10
+ip address 10.10.10.1 255.255.255.0
+no shut
+interface vlan 20
+description Gateway LAN20
+ip address 10.10.20.1 255.255.255.0
+no shut
+interface range Fa0/2-24
+shut
+switchport mode access
+switchport access vlan 666
+interface g0/2
+shut
+switchport mode access
+switchport access vlan 666
+interface f0/1
+switchport trunk encapsulation dot1q
+switchport mode trunk
+switchport trunk allowed vlan 10,20
+interface g0/1
+no switchport
+ip address 10.10.0.1 255.255.255.252
+no shut
+!
+conf t
+router ospf 1
+router-id 1.1.1.1
+network 10.10.10.0 0.0.0.255 area 10
+network 10.10.20.0 0.0.0.255 area 10
+network 10.10.0.0 0.0.0.3 area 10
+passive-interface fa0/1
+!

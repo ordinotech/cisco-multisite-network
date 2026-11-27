@@ -1,0 +1,21 @@
+conf t
+interface gig0/0
+ip address 10.0.2.1 255.255.255.0
+no shut
+interface gig0/1
+ip address 10.0.3.1 255.255.255.0
+no shut
+interface se0/3/0
+ip address 10.0.100.1 255.255.255.252
+no shut
+interface se0/3/1
+ip address 10.0.200.1 255.255.255.252
+no shut
+!
+conf t
+router ospf 1
+router-id 1.1.1.100
+network 10.0.100.0 0.0.0.3 area 10
+network 10.0.200.0 0.0.0.3 area 20
+network 10.0.2.0 0.0.0.255 area 0
+network 10.0.3.0 0.0.0.255 area 0
